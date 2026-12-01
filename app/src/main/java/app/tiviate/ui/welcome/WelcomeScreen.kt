@@ -28,6 +28,7 @@ import androidx.compose.ui.unit.dp
 import androidx.tv.material3.Text
 import app.tiviate.R
 import app.tiviate.SupabaseConfig
+import app.tiviate.syncProxyPlaylist
 import app.tiviate.ui.LocalGraph
 import app.tiviate.ui.LocalNavigator
 import app.tiviate.ui.Screen
@@ -48,13 +49,10 @@ fun WelcomeScreen() {
             return@LaunchedEffect
         }
 
-        val m3uUrl = SupabaseConfig.m3uProxyUrl(token)
-        val epgUrl = SupabaseConfig.epgProxyUrl(token)
-
-        // TODO: ligar aqui o método de criação/atualização de playlist e EPG do `graph`
-        // usando `m3uUrl` e `epgUrl` (sem guardar URLs reais nem mostrar ao utilizador).
+        statusText = "A configurar lista e guia EPG..."
+        val playlistId = syncProxyPlaylist(graph, token)
         statusText = "A carregar canais e guia EPG..."
-        runCatching { nav.push(Screen.Syncing) }
+        nav.push(Screen.Syncing(playlistId))
     }
 
     Column(
