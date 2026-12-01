@@ -39,11 +39,8 @@ import java.net.HttpURLConnection
 import java.net.URL
 
 object SupabaseConfig {
-    // Substitui pelo URL do teu projeto Supabase (ex: https://abcd1234.supabase.co)
-    const val PROJECT_URL = "https://SEU_PROJETO.supabase.co"
-
-    // Substitui pela tua Publishable key (sb_publishable_...)
-    const val PUBLISHABLE_KEY = "sb_publishable_AQUI"
+    const val PROJECT_URL = "https://ixzapivajhkvegevwaob.supabase.co"
+    const val PUBLISHABLE_KEY = "sb_publishable_t004RJMfB9vHL2zjh2fHRQ_FF8-xCTh"
 
     private const val PREFS_NAME = "nexaplay_auth_prefs"
     private const val KEY_ACCESS_TOKEN = "access_token"
@@ -75,13 +72,11 @@ object SupabaseConfig {
     }
 
     fun m3uProxyUrl(accessToken: String): String {
-        val base = PROJECT_URL.trimEnd('/')
-        return "$base/functions/v1/iptv-proxy?tipo=m3u&token=$accessToken"
+        return "${PROJECT_URL.trimEnd('/')}/functions/v1/clever-function?tipo=m3u&token=$accessToken"
     }
 
     fun epgProxyUrl(accessToken: String): String {
-        val base = PROJECT_URL.trimEnd('/')
-        return "$base/functions/v1/iptv-proxy?tipo=epg&token=$accessToken"
+        return "${PROJECT_URL.trimEnd('/')}/functions/v1/clever-function?tipo=epg&token=$accessToken"
     }
 }
 
