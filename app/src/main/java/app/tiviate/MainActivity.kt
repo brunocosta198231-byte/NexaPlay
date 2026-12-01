@@ -12,6 +12,9 @@ import androidx.activity.enableEdgeToEdge
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
@@ -46,15 +49,15 @@ class TiviateActivity : ComponentActivity() {
             @Suppress("DEPRECATION")
             window.setSoftInputMode(android.view.WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE)
         }
-        var isUnlocked by remember { mutableStateOf(false) }
 
         setContent {
             val settings by graph.settings.screenSettings.collectAsState(initial = app.tiviate.data.AppSettings())
+            var isUnlocked by remember { mutableStateOf(false) }
             TiviateTheme(settings) {
                 CompositionLocalProvider(LocalGraph provides graph) {
                     SupabaseGate(
                         context = this@TiviateActivity,
-                        onAuthenticated = { accessToken ->
+                        onAuthenticated = { _ ->
                             isUnlocked = true
                             HomeChannels.parse(intent?.dataString)?.let { graph.openChannel.value = it }
                             if (savedInstanceState == null) {
@@ -63,11 +66,12 @@ class TiviateActivity : ComponentActivity() {
                             HomeChannels.start(this@TiviateActivity, graph)
                         }
                     ) { _ ->
-                        AppRoot()
+                        if (isUnlocked) {
+                            AppRoot()
+                        }
                     }
                 }
             }
-        }
         }
         HomeChannels.parse(intent?.dataString)?.let { graph.openChannel.value = it }
         if (savedInstanceState == null) backupFileIn(intent)?.let { graph.restoreRequest.value = it } // not again after a restore restarts the screen
@@ -92,8 +96,8 @@ class TiviateActivity : ComponentActivity() {
     }
 
     /**
-     * The remote's Back always goes to the app's back handling. Without this, Compose may spend Back
-     * on moving focus out of a list (focus "exit"), so Back would not close an open channel list.
+- The remote's Back always goes to the app's back handling. Without this, Compose may spend Back
+- on moving focus out of a list (focus "exit"), so Back would not close an open channel list.
      */
     private var longBackFired = false
 
