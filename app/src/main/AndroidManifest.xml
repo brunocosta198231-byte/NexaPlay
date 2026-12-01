@@ -76,112 +76,13 @@
             </intent-filter>
         </activity>
 
-        <!-- The launcher entries, one per app icon (Settings, Appearance, App icon); exactly one is enabled.
-             The first keeps the name older versions' launcher entry had, so home-screen shortcuts survive updates. -->
+        <!-- Launcher principal mantido para compatibilidade de atalhos e atualizações. -->
         <activity-alias
             android:name=".MainActivity"
             android:banner="@drawable/banner"
             android:enabled="true"
             android:exported="true"
             android:icon="@mipmap/ic_launcher"
-            android:label="@string/app_name"
-            android:targetActivity=".TiviateActivity">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LAUNCHER" />
-                <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
-            </intent-filter>
-        </activity-alias>
-        <activity-alias
-            android:name=".icon.Tv"
-            android:banner="@drawable/banner_tv"
-            android:enabled="false"
-            android:exported="true"
-            android:icon="@mipmap/ic_launcher_tv"
-            android:label="@string/app_name"
-            android:targetActivity=".TiviateActivity">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LAUNCHER" />
-                <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
-            </intent-filter>
-        </activity-alias>
-        <activity-alias
-            android:name=".icon.Retro"
-            android:banner="@drawable/banner_retro"
-            android:enabled="false"
-            android:exported="true"
-            android:icon="@mipmap/ic_launcher_retro"
-            android:label="@string/app_name"
-            android:targetActivity=".TiviateActivity">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LAUNCHER" />
-                <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
-            </intent-filter>
-        </activity-alias>
-        <activity-alias
-            android:name=".icon.Play"
-            android:banner="@drawable/banner_play"
-            android:enabled="false"
-            android:exported="true"
-            android:icon="@mipmap/ic_launcher_play"
-            android:label="@string/app_name"
-            android:targetActivity=".TiviateActivity">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LAUNCHER" />
-                <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
-            </intent-filter>
-        </activity-alias>
-        <activity-alias
-            android:name=".icon.Satellite"
-            android:banner="@drawable/banner_satellite"
-            android:enabled="false"
-            android:exported="true"
-            android:icon="@mipmap/ic_launcher_satellite"
-            android:label="@string/app_name"
-            android:targetActivity=".TiviateActivity">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LAUNCHER" />
-                <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
-            </intent-filter>
-        </activity-alias>
-        <activity-alias
-            android:name=".icon.Mono"
-            android:banner="@drawable/banner_mono"
-            android:enabled="false"
-            android:exported="true"
-            android:icon="@mipmap/ic_launcher_mono"
-            android:label="@string/app_name"
-            android:targetActivity=".TiviateActivity">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LAUNCHER" />
-                <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
-            </intent-filter>
-        </activity-alias>
-        <activity-alias
-            android:name=".icon.Blue"
-            android:banner="@drawable/banner_blue"
-            android:enabled="false"
-            android:exported="true"
-            android:icon="@mipmap/ic_launcher_blue"
-            android:label="@string/app_name"
-            android:targetActivity=".TiviateActivity">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LAUNCHER" />
-                <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
-            </intent-filter>
-        </activity-alias>
-        <activity-alias
-            android:name=".icon.Dark"
-            android:banner="@drawable/banner_dark"
-            android:enabled="false"
-            android:exported="true"
-            android:icon="@mipmap/ic_launcher_dark"
             android:label="@string/app_name"
             android:targetActivity=".TiviateActivity">
             <intent-filter>
