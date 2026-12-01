@@ -231,10 +231,7 @@ fun AppRoot() {
                     onCancel = { graph.player.pinRequest.value = null },
                 )
                 settingsLocked -> app.tiviate.ui.components.PinDialog(t("Enter the PIN to open Settings"), onPin = ::unlock, onCancel = { nav.back() })
-                // A restore replaces the settings: with Settings locked, the PIN comes first.
-                restoreUri != null && appSettings.lockSettings && appSettings.pinHash != null && !unlocked ->
-                    app.tiviate.ui.components.PinDialog(t("Enter the PIN to open Settings"), onPin = ::unlock, onCancel = { graph.restoreRequest.value = null })
-                restoreUri != null -> restoreUri?.let { uri -> app.tiviate.ui.settings.RestoreBackupDialog(uri) { graph.restoreRequest.value = null } }
+                restoreUri != null -> graph.restoreRequest.value = null
                 reminderDue != null -> reminderDue?.let { r ->
                     app.tiviate.ui.components.ReminderPrompt(r, onWatch = {
                         graph.reminderDue.value = null
