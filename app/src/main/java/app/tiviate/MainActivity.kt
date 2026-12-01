@@ -46,11 +46,28 @@ class TiviateActivity : ComponentActivity() {
             @Suppress("DEPRECATION")
             window.setSoftInputMode(android.view.WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE)
         }
+        var isUnlocked by remember { mutableStateOf(false) }
+
         setContent {
             val settings by graph.settings.screenSettings.collectAsState(initial = app.tiviate.data.AppSettings())
             TiviateTheme(settings) {
-                CompositionLocalProvider(LocalGraph provides graph) { AppRoot() }
+                CompositionLocalProvider(LocalGraph provides graph) {
+                    SupabaseGate(
+                        context = this@TiviateActivity,
+                        onAuthenticated = { accessToken ->
+                            isUnlocked = true
+                            HomeChannels.parse(intent?.dataString)?.let { graph.openChannel.value = it }
+                            if (savedInstanceState == null) {
+                                backupFileIn(intent)?.let { graph.restoreRequest.value = it }
+                            }
+                            HomeChannels.start(this@TiviateActivity, graph)
+                        }
+                    ) { _ ->
+                        AppRoot()
+                    }
+                }
             }
+        }
         }
         HomeChannels.parse(intent?.dataString)?.let { graph.openChannel.value = it }
         if (savedInstanceState == null) backupFileIn(intent)?.let { graph.restoreRequest.value = it } // not again after a restore restarts the screen
